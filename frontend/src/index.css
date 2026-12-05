@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    direction: rtl;
+    text-align: right;
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+}
+
+/* Institutional Architectural Subtle Grid */
+.bg-academic-grid {
+  background-image: 
+    linear-gradient(to right, rgba(10, 37, 64, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 37, 64, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-academic-dots {
+  background-image: radial-gradient(rgba(10, 37, 64, 0.08) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Academic Card System */
+.academic-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(10, 37, 64, 0.05), 0 2px 6px -1px rgba(10, 37, 64, 0.03);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.academic-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 30px -4px rgba(10, 37, 64, 0.1), 0 4px 12px -2px rgba(10, 37, 64, 0.05);
+  transform: translateY(-3px);
+}
+
+/* Prestigious University Gold & Navy Accents */
+.border-gold-accent {
+  border-color: #d4af37;
+}
+
+.text-gold-accent {
+  color: #b45309;
+}
+
+.bg-navy-gradient {
+  background: linear-gradient(135deg, #0a2540 0%, #0d284c 50%, #133863 100%);
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #d4af37 0%, #c59b27 50%, #b8941e 100%);
+}
+
+/* Shimmer Animation for Badges */
+@keyframes shimmer-gold {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer-gold 3s infinite;
+}
+
+/* Smooth Soft Floating (Weightlessness) */
+@keyframes soft-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-soft-float {
+  animation: soft-float 5s ease-in-out infinite;
+}
+
+/* Custom Scrollbar for Prestigious University Look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #0a2540;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c59b27;
+}

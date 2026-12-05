@@ -1,0 +1,1316 @@
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/cairo/v28/SLXgc1nY6HkvangtZmpQdkhzfH5lkSs2SgRjCAGMQ1z0hAc5a1biKi2CikE0n8H9.woff) format('woff');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+}
+
+/*** Spinner ***/
+.spinner {
+  width: 40px;
+  height: 40px;
+  /* background: var(--primary); */
+  margin: 100px auto;
+  -webkit-animation: sk-rotateplane 1.2s infinite ease-in-out;
+  animation: sk-rotateplane 1.2s infinite ease-in-out;
+}
+
+@-webkit-keyframes sk-rotateplane {
+  0% {
+      -webkit-transform: perspective(120px)
+  }
+  50% {
+      -webkit-transform: perspective(120px) rotateY(180deg)
+  }
+  100% {
+      -webkit-transform: perspective(120px) rotateY(180deg) rotateX(180deg)
+  }
+}
+
+@keyframes sk-rotateplane {
+  0% {
+      transform: perspective(120px) rotateX(0deg) rotateY(0deg);
+      -webkit-transform: perspective(120px) rotateX(0deg) rotateY(0deg)
+  }
+  50% {
+      transform: perspective(120px) rotateX(-180.1deg) rotateY(0deg);
+      -webkit-transform: perspective(120px) rotateX(-180.1deg) rotateY(0deg)
+  }
+  100% {
+      transform: perspective(120px) rotateX(-180deg) rotateY(-179.9deg);
+      -webkit-transform: perspective(120px) rotateX(-180deg) rotateY(-179.9deg);
+  }
+}
+
+#spinner {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease-out, visibility 0s linear .5s;
+  z-index: 99999;
+}
+
+#spinner.show {
+  transition: opacity .5s ease-out, visibility 0s linear 0s;
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+body {
+  font-family: 'Cairo', sans-serif, 'Montserrat';
+  font-size: 15px;
+  font-weight: 400;
+  color: #333333;
+  overflow-x: hidden;
+  background-color: #f5f5f5;
+  text-align: right;
+}
+
+.reveal {
+  position: relative;
+  transform: translateY(150px);
+  opacity: 0;
+  transition: 1s all ease;
+}
+
+.bg-primary{
+  background-color: orange !important;
+}
+
+.reveal.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.navbar-container {
+  background-color: #fff;
+
+  /* background-color: #4CAF50; */
+  border-bottom: 1px solid #fff;
+
+  /* border-bottom: 1px solid #285229; */
+  /* Slightly darker shade for the bottom border */
+}
+
+.navbar {
+  background-color: transparent;
+  /* Make the navbar background transparent */
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  margin-right: 0.0rem;
+}
+
+.navbar-logo {
+  width: 45px;
+  border-radius: 25%;
+  margin-right: 5px;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+  /* Lighter border color for the toggler */
+  border-color: #397339;
+  background-color: #397339 !important;
+  padding: 0.25rem;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 0.7)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+  /* White color for the nav links */
+  text-align: right;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  background-color: orange;
+  
+}
+
+.dropdown-menu {
+  background-color: #ffffff;
+  color:#388E3C;
+  /* Slightly darker shade for the dropdown */
+  text-align: right;
+}
+
+.dropdown-item {
+  color: #388E3C;
+  /* White color for dropdown items */
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color : #1C903F;
+  /* Primary color for hover/focus state */
+  background-color: orange;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav .nav-link {
+    padding: 0.5rem 1rem;
+    /* Adjust padding for smaller screens */
+  }
+ 
+}
+
+@media (min-width: 991.98px) {
+  .news-articles .news-article {
+    flex: 0 0 calc(50% - 10px);
+   
+  } 
+ 
+}
+
+
+
+.animate__animated {
+  animation-duration: 1.5s;
+  animation-delay: 0.5s;
+}
+
+/* carusel  */
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-item img {
+  width: 90%;
+  /* Ensure the image takes the full width */
+  height: 80vh;
+  /* Maintain aspect ratio */
+  object-fit: cover;
+  /* Cover the area nicely */
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  /* Semi-transparent background for better readability */
+  color: #fff;
+  /* White text color */
+}
+
+.caption-content {
+  text-align: center;
+  /* Center-align the caption content */
+  color: #fff;
+}
+
+.caption-content h5,
+.caption-content h3,
+.caption-content h6,
+.caption-content h4 {
+  text-align: right;
+  /* Center-align the caption content */
+  color: #fff;
+}
+
+.btn-carousel {
+  background-color: #007bff;
+  /* Example button color, adjust as needed */
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+}
+
+/* 
+.carousel-caption {
+  position: absolute;
+  right: 15%;
+  bottom: 20px;
+  left: 15%;
+  z-index: 10;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  color: #fff;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+}
+
+.caption-content {
+  padding: 20px;
+} */
+
+.carousel-indicators li {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: none;
+  margin: 0 5px;
+}
+
+.carousel-indicators .active {
+  width: 12px;
+  height: 12px;
+  background-color: orange;
+}
+
+.btn-carousel {
+  padding: 10px 20px;
+  background-color: #397339;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-carousel:hover {
+  background-color: #285C28;
+}
+
+
+.section {
+  background-color: #FFDAB9;
+  padding: 40px 0;
+}
+
+.section-header .header-title {
+  color: #1C903F;
+  /* Main color from logo */
+  margin-bottom: 20px;
+}
+
+.section-header .header-subtitle {
+  color: #666;
+  /* Accent color from logo */
+  font-size: 1rem;
+}
+
+.course-link {
+  display: block;
+  text-decoration: none;
+}
+
+.card-custom {
+  margin-top: 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for depth */
+  border-radius: 5px;
+  /* Rounded corners */
+  overflow: hidden;
+  /* Ensures content fits within the border radius */
+  transition: transform 0.3s ease-in-out;
+  vertical-align: middle;
+  color: #333;
+  /* transition: transform 0.3s ease; */
+}
+
+.card-custom .card-body {
+  padding: 20px;
+  height: 100px;
+  background-color: #fff;
+  /* Main color from logo */
+  color: orange;
+  vertical-align: middle;
+}
+
+.card-custom .card-title {
+  margin: 0;
+  /* color: #FFFFFF; */
+  color: orange;
+}
+
+.card-custom:hover {
+  transform: translateY(-10px);
+}
+
+/* Add responsive design adjustments as needed */
+@media (max-width: 768px) {
+  .card-custom .card-body {
+    padding: 15px;
+  }
+}
+
+#depts{
+  background-color: #FFDAB9;
+}
+
+#depts-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#depts-wrapper .col-md-3 {
+  display: flex;
+  flex: 1 0 25%;
+  /* Adjust the 25% to your actual column width */
+  margin-bottom: 20px;
+  /* Space between cards */
+}
+
+.card-custom {
+  display: flex;
+  flex-direction: column;
+  /* Stack children vertically */
+  justify-content: space-between;
+  /* Space out the header and footer */
+  width: 100%;
+  /* Make card use all available space */
+  height: 100%;
+  /* Make card stretch in height */
+}
+
+.card-body {
+  flex-grow: 1;
+  /* Allow card-body to fill the space */
+}
+
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 12px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #1C903F;
+  /* Primary color from the logo */
+}
+
+p {
+  text-align: right;
+}
+
+a {
+  color: #397339;
+  /* Darker shade for links */
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #285229;
+  /* Slightly darker on hover */
+}
+
+.navbar {
+  background-color: transparent;
+  /* Primary color for the navbar */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  
+  color: #397339;
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-nav .nav-link {
+  /* color: #fff;  */
+  /* White text for contrast */
+  color: #397339;
+}
+
+.navbar-brand {
+  font-size: 0.8rem;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active {
+  color: #d4edda;
+  /* Light green for hover/active state */
+}
+
+.card-custom {
+  background-color: #fff;
+  /* White background for cards */
+  border: none;
+  border-radius: 8px;
+  /* Slightly rounded corners for cards */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+  /* Subtle shadow for depth */
+}
+
+.card-custom .card-header,
+.card-custom .card-footer {
+  background-color: #1C903F;
+  /* Primary color for header/footer */
+  color: #fff;
+  /* White text for contrast */
+}
+
+.card-custom .card-body {
+  color: #666;
+  /* Dark grey for body text for readability */
+}
+
+.btn-custom {
+  background-color: #FF6600;
+  /* Secondary color for buttons */
+  color: #fff;
+  /* White text for contrast */
+  border: none;
+  border-radius: 4px;
+  /* Slightly rounded corners for buttons */
+  transition: background-color 0.2s;
+}
+
+.btn-custom:hover {
+  background-color: #cc5200;
+  /* Darker shade on hover */
+}
+
+/* Utility classes for spacing and alignment */
+.mt-5 {
+  margin-top: 3rem;
+}
+
+.mb-5 {
+  margin-bottom: 3rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+
+/* top bar */
+.top-bar {
+  background-color: #397339;
+  /* Primary color from the logo */
+  color: #fff;
+  /* White text for better contrast */
+  padding: 0.5rem 1rem;
+  /* Adjust padding */
+}
+
+.top-bar-logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.top-bar-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #fff;
+  /* White text */
+}
+
+.top-bar-logo {
+  width: 50px;
+  border-radius: 0%;
+  margin-right: 15px;
+  /* Space between logo and text */
+  margin-left: 20px;
+}
+
+.top-bar-org-info>span {
+  display: block;
+  /* Stack the text vertically */
+
+}
+
+.top-bar-contact-section {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.top-bar-item {
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+  /* Space between contact items */
+}
+
+.top-bar-icon {
+  font-size: 1.5rem;
+  /* Larger icons */
+  margin-right: 10px;
+  /* Space between icon and text */
+}
+
+.top-bar-text h6 {
+  margin-bottom: 0;
+  /* Remove bottom margin from h6 */
+  font-size: 0.9rem;
+  /* Smaller font size for headings */
+}
+
+.top-bar-text a {
+  color: #d4edda;
+  /* Light green for links, for better contrast and consistency with the theme */
+  text-decoration: none;
+  /* No underline */
+}
+
+.top-bar-text a:hover {
+  text-decoration: underline;
+  /* Underline on hover for better UX */
+}
+
+
+
+
+/* courses section  */
+#courses .section {
+  padding: 40px 0;
+  background-color: #f8f9fa;
+  /* Light background for the section */
+}
+
+#courses .section-title {
+  color: #397339;
+  /* Main color from the logo */
+  margin-bottom: 20px;
+}
+
+#courses .section-subtitle {
+  color: #666;
+  /* Subtle text color */
+}
+
+#courses .row {
+  margin-top: 30px;
+}
+
+#courses .course-card {
+  background-color: #fff;
+  /* White background for the cards */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for depth */
+  border-radius: 5px;
+  /* Rounded corners */
+  overflow: hidden;
+  /* Ensures content fits within the border radius */
+  transition: transform 0.3s ease-in-out;
+  /* Smooth scaling animation */
+}
+
+#courses .course-card:hover {
+  transform: scale(1.03);
+  /* Slightly enlarge cards on hover */
+}
+
+#courses .course-link {
+  display: block;
+  /* Allows the entire card to be clickable */
+  color: inherit;
+  /* Inherits the text color from the parent */
+  text-decoration: none;
+  /* Removes underline from links */
+}
+
+#courses .course-image {
+  width: 100%;
+  /* Ensures the image covers the width of the card */
+  height: 200px;
+  /* Fixed height for consistent card sizes */
+  object-fit:fill;
+  /* Ensures the image covers the area without distortion */
+}
+
+#depts .course-image {
+  width: 100%;
+  /* Ensures the image covers the width of the card */
+  height: 200px;
+  /* Fixed height for consistent card sizes */
+  object-fit: fill;
+  opacity:0.8 ;
+  /* Ensures the image covers the area without distortion */
+}
+
+#courses .course-info {
+  padding: 15px;
+  /* Padding inside the card */
+}
+
+#courses .course-title {
+  margin: 0;
+  /* Removes default margin */
+  color: #397339;
+  /* Title color to match the theme */
+  font-size: 1.25rem;
+  /* Slightly larger font size for titles */
+}
+
+
+
+
+/* news */
+
+/* News Section */
+#News {
+  background-color: #FFDAB9;
+  padding: 40px 0;
+}
+
+#News .section-header h2 {
+  color: #397339;
+  margin-bottom: 30px;
+}
+
+/* News Articles */
+.news-articles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* First News Article (Featured) */
+.news-articles .news-article.featured {
+  flex: 0 0 100%;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background-color: #fff;
+  margin-bottom: 10px;
+}
+
+/* Remaining News Articles */
+.news-articles .news-article {
+  flex: 0 0 calc(50% - 10px);
+  /* Adjust the width to take up 50% of the row, with space between */
+  background-color: #fff;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+/* Article Image */
+.news-articles .article-image-link {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.news-article.featured .article-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.news-articles .article-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+
+
+/* Article Content */
+.news-articles .article-content .article-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0px;
+}
+
+.news-articles .article-content .article-title {
+  color: #397339;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.news-articles .article-content .article-summary {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Video Library */
+.video-library  {
+  /* background-color: #e9e9e9; */
+  padding: 20px;
+  border-radius: 5px;
+  display: flex;
+}
+
+.fb-page {
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.video-library .library-title {
+
+  color: #397339;
+  margin-bottom: 20px;
+}
+
+.video-library .video-entry {
+  margin-bottom: 30px;
+  padding: 20px;
+  flex: 0 0 calc(50% - 10px);
+}
+
+.video-library iframe {
+  width: 100%;
+  height: 350px;
+
+}
+
+
+
+
+/*#News {
+  background-color: #f4f4f4;
+  padding: 40px 0;
+}
+
+#News .section-header h2 {
+  color: #397339;
+  margin-bottom: 30px;
+}
+
+.news-articles .news-article {
+  background-color: #fff;
+  margin-bottom: 20px;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.news-articles .news-article.featured {
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.news-articles .article-image-link {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.news-articles .article-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.news-articles .article-content .article-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.news-articles .article-content .article-title {
+  color: #397339;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.news-articles .article-content .article-summary {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+.video-library {
+  background-color: #e9e9e9;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.video-library .library-title {
+  color: #397339;
+  margin-bottom: 20px;
+}
+
+.video-library .video-entry {
+  margin-bottom: 30px;
+}
+
+.video-library .video-entry p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.video-library .video-iframe {
+  width: 100%;
+  height: 250px;
+  border-radius: 5px;
+  border: none;
+}
+*/
+
+#contact-cta {
+  position: relative;
+  color: #fff;
+  padding: 60px 0;
+}
+
+.bg-parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+#contact-cta .container {
+  position: relative;
+  z-index: 2;
+}
+
+#contact-cta h2 {
+  color: #FFD700;
+  /* Gold color from your logo */
+}
+
+#contact-cta p {
+  color: #E8E8E8;
+  /* Light grey for better readability */
+}
+
+#contact-cta .btn-primary {
+  background-color: #397339;
+  /* Primary color from your logo */
+  border: none;
+}
+
+#contact-cta .btn-primary:hover {
+  background-color: #285C28;
+  /* Darker shade for hover effect */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar .navbar-nav .nav-link {
+    padding: 0.5rem 0.5rem;
+    /* Adjust padding for smaller screens */
+  }
+
+  .mt-5,
+  .mb-5 {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .news-articles .news-article {
+    flex: 0 0 calc(100% - 10px);
+   
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  #contact-cta h2,
+  #contact-cta p {
+    margin: 10px 0;
+  }
+}
+
+
+/* footer */
+#footer {
+  background-color: #397339;
+  /* Primary color from your logo */
+  color: #FFFFFF;
+  padding: 20px 0;
+}
+
+.footer-logo img {
+  max-width: 100%;
+  height: auto;
+}
+
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  text-align: right;
+}
+
+.footer-nav li {
+  display: inline-block;
+  margin-left: 20px;
+}
+
+.footer-nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.footer-social {
+  list-style: none;
+  padding: 0;
+  text-align: right;
+}
+
+.footer-social li {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.footer-social i {
+  color: #FFFFFF;
+  /* For icons */
+  font-size: 20px;
+}
+
+.footer-social a:hover i {
+  color: #DAA520;
+  /* Secondary color from your logo */
+}
+
+@media (max-width: 768px) {
+
+  .footer-nav,
+  .footer-social {
+    text-align: center;
+  }
+
+  .footer-nav li,
+  .footer-social li {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+
+#About {
+  padding: 40px 0;
+  background-color: #FFDAB9;
+  /* background-color: #f7f7f7; */
+  /* Light background for contrast */
+  text-align: right;
+  /* Align text to the right for Arabic */
+}
+
+.section-header h2 {
+  color: #397339;
+  /* Main color from logo */
+  margin-bottom: 20px;
+}
+
+.section-header p {
+  color: #555;
+  font-size: 16px;
+}
+
+.feature {
+  margin-bottom: 30px;
+}
+
+.feature-icon {
+  font-size: 24px;
+  color: #397339;
+  /* Main color from logo */
+  margin-bottom: 10px;
+  display: none;
+}
+
+.feature-content h4 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.feature-content ul,
+.feature-content p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  /* Soften the image edges */
+}
+
+.back-to-top {
+  position: fixed;
+  display: none;
+  right: 30px;
+  bottom: 30px;
+  z-index: 11;
+}
+
+#fb {
+  /* background-color: #f4f4f4; */
+  padding: 5px 5px;
+  
+  background-color: #FFDAB9;
+  background-blend-mode: darken; 
+}
+
+.fb-section{
+  background-color: #FFDAB9;
+  margin:0px;
+}
+.video-section{
+  background-color: #FFDAB9;
+  margin:0px;
+}
+
+#fb .container {
+  display: flex;
+  flex-wrap: wrap; /* Allows wrapping on smaller screens */
+  align-items: stretch; /* Makes the children stretch to have equal height */
+  gap: 10px; /* Optional: Adds some space between the columns */
+}
+
+/* Flex items (Facebook and video sections) */
+
+#fb .section-header h2 {
+  color: #397339;
+  margin-bottom: 30px;
+}
+
+
+/* Styles for the scrollbar track (background) */
+::-webkit-scrollbar {
+  width: 8px;
+  /* Adjust the width of the scrollbar */
+}
+
+/* Styles for the scrollbar handle */
+::-webkit-scrollbar-thumb {
+  background: orange;
+  /* Scrollbar color */
+  border-radius: 6px;
+  /* Roundness of the scrollbar */
+}
+
+/* Styles for the scrollbar track */
+::-webkit-scrollbar-track {
+  background: #e9e9e9;
+  /* Scrollbar track color */
+  border-radius: 6px;
+  /* Roundness of the track */
+}
+
+.hover-animation:hover {
+  box-shadow: 0 5px 35px 0px rgba(0,0,0,.1);
+}
+
+.hover-animation:hover::before, .hover-animation:hover::after {
+  display: block;
+  content: '';
+  position: absolute;
+   width: 100%;
+  height: 100;
+  background: #FDA8CF;
+  border-radius: 75px;
+  z-index: -1;
+  animation: 1s clockwise infinite;
+}
+
+.hover-animation:hover:after {
+  background: #F3CE5E;
+  animation: 2s counterclockwise infinite;
+}
+
+@keyframes clockwise {
+  0% {
+    top: -5px;
+    left: 0;
+  }
+  12% {
+    top: -2px;
+    left: 2px;
+  }
+  25% {
+    top: 0;
+    left: 5px;    
+  }
+  37% {
+    top: 2px;
+    left: 2px;
+  }
+  50% {
+    top: 5px;
+    left: 0;    
+  }
+  62% {
+    top: 2px;
+    left: -2px;
+  }
+  75% {
+    top: 0;
+    left: -5px;
+  }
+  87% {
+    top: -2px;
+    left: -2px;
+  }
+  100% {
+    top: -5px;
+    left: 0;    
+  }
+}
+
+@keyframes counterclockwise {
+  0% {
+    top: -5px;
+    right: 0;
+  }
+  12% {
+    top: -2px;
+    right: 2px;
+  }
+  25% {
+    top: 0;
+    right: 5px;    
+  }
+  37% {
+    top: 2px;
+    right: 2px;
+  }
+  50% {
+    top: 5px;
+    right: 0;    
+  }
+  62% {
+    top: 2px;
+    right: -2px;
+  }
+  75% {
+    top: 0;
+    right: -5px;
+  }
+  87% {
+    top: -2px;
+    right: -2px;
+  }
+  100% {
+    top: -5px;
+    right: 0;    
+  }
+}
+
+/* Optional: Styles for the scrollbar corner */
+::-webkit-scrollbar-corner {
+  background: #ffffff;
+  /* Color of the scrollbar corner */
+}
+
+
+/*** Section Title ***/
+.section-title::before {
+  position: absolute;
+  content: "";
+  width: 150px;
+  height: 5px;
+  /* left: 0; commented to handle rtl */
+  bottom: -12px; 
+  background: darkgreen ;
+  border-radius: 2px;
+}
+
+.section-title.text-center::before {
+  left: 50%;
+  margin-left: -75px;
+}
+
+.section-title.section-title-sm::before {
+  width: 90px;
+  height: 3px;
+}
+
+.section-title::after {
+  position: absolute;
+  content: "";
+  width: 6px;
+  height: 5px;
+  bottom: -12px;
+  background: #FFFFFF;
+  -webkit-animation: section-title-run 5s infinite linear;
+  animation: section-title-run 5s infinite linear;
+}
+
+.section-title.section-title-sm::after {
+  width: 4px;
+  height: 3px;
+}
+
+.section-title.text-center::after {
+  -webkit-animation: section-title-run-center 5s infinite linear;
+  animation: section-title-run-center 5s infinite linear;
+}
+
+.section-title.section-title-sm::after {
+  -webkit-animation: section-title-run-sm 5s infinite linear;
+  animation: section-title-run-sm 5s infinite linear;
+}
+
+@-webkit-keyframes section-title-run {
+  0% {right: 0; } 50% { right : 145px; } 100% { right: 0; }
+}
+
+@-webkit-keyframes section-title-run-center {
+  0% { left: 50%; margin-left: -75px; } 50% { left : 50%; margin-left: 45px; } 100% { left: 50%; margin-left: -75px; }
+}
+
+@-webkit-keyframes section-title-run-sm {
+  0% {right: 0; } 50% { right : 85px; } 100% { right: 0; }
+}
+
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+}
+
+.cookie-banner p {
+  margin: 0;
+  padding: 0;
+  display: inline-block;
+  font-size: 14px;
+}
+
+.cookie-banner a {
+  color: #FFD700;
+  text-decoration: underline;
+}
+
+.cookie-banner button {
+  background-color: #FFD700;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-left: 20px;
+  border-radius: 5px;
+}
+
+.cookie-banner button:hover {
+  background-color: #e5c100;
+}
+
+
+
